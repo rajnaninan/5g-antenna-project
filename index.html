@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-mode="simple"><head><meta charset="utf-8">
 <title>Eight antennas, one phone</title>
-<meta name="claude:search" content="An animated explainer of a 2021 student engineering project: a MIMO antenna array for 5G smartphones. Readers switch antennas on, pull the circuit board apart, move two antennas closer and tune a frequency slider to see real test results. A switch at the top changes between a simple light version and a technical dark version with S11, VSWR and dimensions. Copper-orange page with blue radio waves; an interactive science explainer.">
+<meta name="claude:search" content="An animated explainer of a 2021 student engineering project: a MIMO antenna array for 5G smartphones. Readers switch antennas on, pull the circuit board apart, move two antennas closer and tune a frequency slider to see real test results. A switch at the top changes between a simple light version and a technical dark version with S11, VSWR and dimensions. Five hidden jokes fill a signal bar at the top. Copper-orange page with blue radio waves; an interactive science explainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
 <style>
@@ -9,7 +9,14 @@
 :root[data-mode=simple]{color-scheme:light}:root[data-mode=tech]{color-scheme:dark}
 [data-mode=simple] .t,[data-mode=tech] .s{display:none!important}
 nav{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:8px max(5vw,16px)}nav div{max-width:1120px;margin:auto;display:flex;gap:8px;align-items:center;justify-content:center}
-nav button{flex:0 1 180px}nav button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}nav :focus-visible{outline-color:var(--cop)}
+nav button{flex:0 1 180px}nav #sig{flex:0 0 60px;padding:4px 8px}#sig svg{height:26px}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;z-index:3;width:max-content;max-width:min(92vw,440px);background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:12px;font-weight:700;opacity:0;visibility:hidden;transform:translateY(20px);transition:.3s}
+#toast.on{opacity:1;visibility:visible;transform:none}
+#egg4{border:0;padding:0;text-align:left;font-size:23px;line-height:1.25}
+#blo{margin:14px 0 18px;padding-left:22px}
+.bit{position:fixed;top:-20px;width:10px;height:18px;z-index:3;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(var(--a))}}
+#bs,.tow{cursor:pointer}.tow:focus-visible{outline:3px solid var(--hink)}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}nav button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}nav :focus-visible{outline-color:var(--cop)}
 .spec td:first-child,.spec th:first-child{text-align:left}.spec{margin:0 0 16px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
@@ -33,7 +40,7 @@ summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:700}
 .key{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}.key i{display:inline-block;width:22px;height:0;border-top:3px solid var(--blue);vertical-align:middle;margin-right:7px}.key .sim{border-top:3px dashed var(--cop)}
 footer{background:var(--hero);color:var(--hink)}footer p{margin:0}
 </style></head><body>
-<nav aria-label="Explanation level"><div><button id="m-simple" aria-pressed="true">Simple</button><button id="m-tech" aria-pressed="false">Technical</button></div></nav>
+<nav aria-label="Explanation level"><div><button id="m-simple" aria-pressed="true">Simple</button><button id="m-tech" aria-pressed="false">Technical</button><button id="sig"></button></div></nav>
 <header class="band hero"><div class="in">
 <div><h1>We put eight antennas on one phone-sized board</h1>
 <p class="s">This was our final year project in 2021: a MIMO antenna array for 5G smartphones. MIMO means using many antennas at the same time.</p>
@@ -78,6 +85,7 @@ footer{background:var(--hero);color:var(--hink)}footer p{margin:0}
 <p class="s">An antenna is like a guitar string: it responds best to one note. Away from that note, most of the signal bounces back.</p>
 <label for="fr">Tune the frequency</label><input type="range" id="fr" min="2.5" max="4.5" step="0.01" value="3.5">
 <p class="big" id="fmsg" aria-live="polite"></p>
+<div class="row"><button id="sweep">Sweep all frequencies</button></div>
 <div class="key"><span><i></i>Lab test</span><span><i class="sim"></i>Computer simulation</span></div></div>
 <svg id="cs" style="height:340px;touch-action:pan-y" role="img" aria-label="Signal bounced back against frequency. Both lines fall close to zero at 3.5 GHz."></svg>
 </div><div class="wide"><p class="note" style="margin-top:14px;max-width:none">Antenna 3 of 8, from our April 2021 final review. <span class="s">Bounce-back</span><span class="t">S11 magnitude</span> is calculated from VSWR at 15 frequencies, joined with straight lines<span class="t">, so the true dip may be deeper or slightly shifted. S11 = 20 log₁₀((VSWR − 1) / (VSWR + 1))</span>.</p>
@@ -93,30 +101,55 @@ footer{background:var(--hero);color:var(--hink)}footer p{margin:0}
 <p class="t">Cross-checking the design in Ansys HFSS, testing inside a handset, and SAR analysis were left as future work. FR-4 is cheap but lossy at these frequencies, so a lower-loss substrate would be worth testing.</p>
 <p class="s">We did not put it inside a real phone, and we did not study how much energy the user's body absorbs. Both would be needed before a real product.</p></div></section>
 </main>
-<footer class="band"><div class="wide"><p class="big">Three students, one board, eight antennas.</p><p>Final year project, Electronics and Communication Engineering, 2021</p></div></footer>
+<div id="toast" role="status"></div>
+<footer class="band"><div class="wide"><button id="egg4" aria-expanded="false" aria-controls="blo">Three students, one board, eight antennas.</button><div id="blo" hidden><b>Bloopers from our slides</b><br>We spelled “directivity” as “directvitry”. In the final review.<br>Our conclusion said the antenna “will be designed”. It was already on the table.</div><p>Final year project, Electronics and Communication Engineering, 2021</p></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let run=!still, tech=location.hash=='#technical';
+// secrets: tower, sandwich, clingy antennas, pi GHz, bloopers
+const HINT=['The tower likes being tapped.','We called the board a sandwich. Tap it.','Push the two antennas as close as they go.','Tune to a famous number: 3.14.','Tap the last line of the page.'];
+let got=[],party=false,sand=false,tt;
+try{got=JSON.parse(localStorage.getItem('eggs')||'[]').filter(i=>i>=0&&i<5)}catch(e){}
+const say=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4500)};
+function bars(){
+  $('sig').innerHTML='<svg viewBox="0 0 44 26" aria-hidden="true">'+[0,1,2,3,4].map(i=>`<rect x="${i*9}" y="${20-i*5}" width="7" height="${6+i*5}" rx="1.5" fill="currentColor" opacity="${i<got.length?1:.28}"/>`).join('')+'</svg>';
+  $('sig').setAttribute('aria-label',`Secrets found: ${got.length} of 5. Get a hint`);
+}
+function egg(i,m){
+  const fresh=!got.includes(i);
+  if(fresh){got.push(i);bars();try{localStorage.setItem('eggs',JSON.stringify(got))}catch(e){}}
+  if(fresh&&got.length==5){say(m+' Full signal! You found all 5 secrets.');confetti()}
+  else say(fresh?`${m} Secret ${got.length} of 5.`:m);
+}
+function confetti(){
+  if(still)return;
+  for(let i=0;i<50;i++){const b=document.createElement('i');b.className='bit';b.style.cssText=`left:${Math.random()*100}vw;background:${['#e8894d','#1f55e0','#256b52','#d9c98f'][i%4]};animation-delay:${Math.random()*1.2}s;--a:${Math.random()*1400-700}deg`;b.onanimationend=()=>b.remove();document.body.append(b)}
+}
+$('sig').onclick=()=>{const i=HINT.findIndex((h,i)=>!got.includes(i));if(i<0){say('Full signal. You already found all 5 secrets.');confetti()}else say('Hint: '+HINT[i])};
 // T antenna: stem from the board edge, bar inside. d = 1 faces right, -1 faces left
 const T=(x,y,d,on=1,c='var(--ink)')=>`<path d="M${x} ${y}h${26*d}M${x+26*d} ${y-15}v30" stroke="${c}" stroke-width="7" fill="none" opacity="${on?1:.25}"/>`;
 const order=[2,7,0,5,3,6,1,4]; let n=4;
 const pos=i=>({x:i<4?238:402,y:112+(i%4)*84,d:i<4?1:-1});
 function hero(){
   const on=new Set(order.slice(0,n));
-  let s=`<path d="M62 420 88 150l26 270M69 350h38M74 290h28M80 230h17M69 350l33-60M107 350l-33-60" stroke="var(--hink)" stroke-width="5" fill="none"/><circle cx="88" cy="142" r="9" fill="var(--hink)"/><path d="M20 422h400" stroke="var(--hink)" stroke-width="3"/><text x="88" y="446" text-anchor="middle" font-size="16">5G tower</text>
+  let s=`<g class="tow" id="tow" tabindex="0" role="button" aria-label="5G tower"><rect x="40" y="110" width="96" height="312" fill="transparent"/><path d="M62 420 88 150l26 270M69 350h38M74 290h28M80 230h17M69 350l33-60M107 350l-33-60" stroke="var(--hink)" stroke-width="5" fill="none"/><circle cx="88" cy="142" r="9" fill="var(--hink)"/></g><path d="M20 422h400" stroke="var(--hink)" stroke-width="3"/><text x="88" y="446" text-anchor="middle" font-size="16">5G tower</text>
   <rect x="222" y="46" width="196" height="376" rx="22" fill="var(--hink)"/><rect x="230" y="54" width="180" height="360" rx="15" fill="#256b52"/><text x="320" y="446" text-anchor="middle" font-size="16">Phone-sized board</text>`;
   for(const r of[24,42,60])s+=`<path d="M${88+r*.7} ${142-r*.7}a${r} ${r} 0 0 1 0 ${r*1.4}M${88-r*.7} ${142-r*.7}a${r} ${r} 0 0 0 0 ${r*1.4}" fill="none" stroke="var(--wave)" stroke-width="4"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" begin="${r/60-1.8}s" repeatCount="indefinite"/></path>`;
   for(let i=0;i<8;i++){const p=pos(i);s+=T(p.x,p.y,p.d,on.has(i),'#ffc79c');
     if(on.has(i)){const ex=p.x+26*p.d,d=`M97 142C170 ${60+i*22} 190 ${p.y} ${ex} ${p.y}`;
       s+=`<path d="${d}" fill="none" stroke="var(--wave)" stroke-width="2" opacity=".45"/>`;
-      for(let k=0;k<3;k++)s+=`<circle r="6" fill="#fff" stroke="#123fc0" stroke-width="3"><animateMotion dur="2.4s" begin="${-(k*.8+i*.13).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`}}
+      s+=`<circle cx="${ex}" cy="${p.y}" r="17" fill="#ffd9b8" opacity="0"><animate attributeName="opacity" values=".75;0;0" keyTimes="0;.6;1" dur=".8s" begin="${(-i*.13).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
+      for(let k=0;k<3;k++)s+=party?`<text font-size="24" text-anchor="middle" dy="8">${['🐱','🎵','🍕','💌'][(i+k)%4]}<animateMotion dur="2.4s" begin="${-(k*.8+i*.13).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></text>`:`<circle r="6" fill="#fff" stroke="#123fc0" stroke-width="3"><animateMotion dur="2.4s" begin="${-(k*.8+i*.13).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`}}
   $('hs').innerHTML=s;
   $('lanes').textContent=tech?`${n} receive antenna${n>1?'s':''}: up to ${n} spatial stream${n>1?'s':''}`:n==1?'1 antenna: one lane of data':`${n} antennas: up to ${n} lanes of data at once`;
   $('cnt').innerHTML=[1,2,4,8].map(v=>`<button id="c${v}" data-n="${v}" aria-pressed="${v==n}" aria-label="${v} antenna${v>1?'s':''}">${v}</button>`).join('');
 }
 $('cnt').onclick=e=>{const b=e.target.closest('button');if(b){n=+b.dataset.n;hero();$('c'+n).focus()}};
+const tow=()=>{party=!party;hero();party?egg(0,'Now downloading: cats, songs and pizza. Important research.'):say('Back to serious data.')};
+$('hs').onclick=e=>{if(e.target.closest('#tow'))tow()};
+$('hs').onkeydown=e=>{if((e.key=='Enter'||e.key==' ')&&e.target.id=='tow'){e.preventDefault();tow();$('tow').focus()}};
 // board layers
 function board(){
   const g=$('gap').value*1.05, cx=165, top=(y)=>`M${cx} ${y-62}l130 62-130 62-130-62z`;
@@ -124,19 +157,30 @@ function board(){
   let ts='';for(let i=0;i<4;i++)for(const s of[0,1]){const u=.14+i*.24,v=s?.97:.03,w=s?.8:.2,P=(u,v)=>`${(cx-130+130*u+130*v).toFixed(1)} ${(62*v-62*u).toFixed(1)}`;ts+=`<path d="M${P(u,v)}L${P(u,w)}M${P(u-.07,w)}L${P(u+.07,w)}" stroke="#c9611f" stroke-width="6" fill="none"/>`}
   const y0=200-g,y1=200,y2=214+g;
   const lab=(y,a,b)=>`<text x="306" y="${y-3}" font-size="17" font-weight="700">${a}</text><text x="306" y="${y+17}" font-size="15">${b}</text>`;
+  if(sand){
+    const leaf=y=>`<path d="M${cx-136} ${y}q16 20 32 14t33 16 33 15 38 18q20-4 38-18t33-15 33-16 32-14l-136-66z" fill="#5fa845"/>`;
+    $('bs').innerHTML=slab(y2,20,'#f3d9a4','#b9772f')+leaf(y1+16)+slab(y1,8,'#ffc93d','#d99a12')+slab(y0,26,'#d9964a','#a9682a')+[[-60,0],[-20,-22],[25,-30],[60,2],[0,18],[-5,-2],[40,22]].map(([a,b])=>`<ellipse cx="${cx+a}" cy="${y0+b}" rx="6" ry="3" fill="#fbe6bd"/>`).join('')+(g>40?lab(y0,'Top bread','sesame, no signal')+lab(y1,'Cheese','better than FR-4')+lab(y2,'Bottom bread','also the ground'):lab(y1,'Lunch','ready to eat'));
+    return;
+  }
   $('bs').innerHTML=slab(y2,4,'#dd8145','#a24a14')+slab(y1,14,'#d9c98f','#a8965a')+`<g transform="translate(0 ${y0})">${ts}</g>`+(g>40?lab(y0,'Antennas','0.035 mm copper')+lab(y1,'FR-4 board','0.8 mm')+lab(y2,'Ground','0.035 mm copper'):lab(y1,'All together','under 1 mm thick'));
 }
-$('gap').oninput=board;
+let intro=0;
+$('gap').oninput=()=>{cancelAnimationFrame(intro);board()};
+$('bs').onclick=()=>{sand=!sand;board();sand?egg(1,'We did say it was a sandwich.'):say('Back to copper and FR-4.')};
+// the layers open once, the first time the board is on screen
+if(!still){const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1100));$('gap').value=70*(1-(1-k)**3);board();if(k<1)intro=requestAnimationFrame(f)};intro=requestAnimationFrame(f)},{threshold:.5});io.observe($('bs'))}
 // isolation
 function iso(){
-  const k=$('dist').value/100,x=150+k*225,a=(1-k)*.9+.08;let s='';
+  const k=$('dist').value/100,x=164+k*211,a=(1-k)*.9+.08;let s='';
   for(let i=0;i<4;i++)s+=`<circle cx="70" cy="140" r="10" fill="none" stroke="var(--blue)" stroke-width="4" opacity="${still?.3:0}"><animate attributeName="r" from="10" to="340" dur="4s" begin="${-i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".95;.4;.12;0" dur="4s" begin="${-i}s" repeatCount="indefinite"/></circle>`;
   const t=(x,c,l)=>`<path d="M${x} 190v-70M${x-32} 120h64" stroke="${c}" stroke-width="13" fill="none"/><text x="${x}" y="222" text-anchor="middle" font-size="17" font-weight="700">${l}</text>`;
   s+=t(70,'var(--ink)','Antenna 1')+`<circle cx="${x}" cy="145" r="58" fill="var(--cop)" opacity="${a*.6}"/>`+t(x,'var(--ink)','Antenna 2');
+  const face=(x,m)=>`<circle cx="${x-9}" cy="98" r="4" fill="var(--ink)"/><circle cx="${x+9}" cy="98" r="4" fill="var(--ink)"/><path d="M${x-9} ${m>0?106:112}q9 ${m*8} 18 0" stroke="var(--ink)" stroke-width="3" fill="none"/>`;
+  if(k==0||k==1)s+=face(70,-1)+face(x,k?-1:1)+`<text x="${k?222:117}" y="${k?100:64}" text-anchor="middle" font-size="19" font-weight="700">${k?'I miss you.':'Personal space, please!'}</text>`;
   $('ds').innerHTML=s;
   const mm=12+k*74;$('dmsg').textContent=tech?`Spacing ${mm.toFixed(0)} mm = ${(mm/85.7).toFixed(2)} λ at 3.5 GHz`:k<.34?'Too close: a lot of disturbance':k<.7?'Better: less disturbance':'Far apart: each one works more freely';
 }
-$('dist').oninput=iso;
+$('dist').oninput=()=>{iso();if($('dist').value==0)egg(2,'Too close! Even antennas need personal space.')};
 // tuning chart
 const F=[2.5,2.643,2.786,2.929,3.071,3.214,3.357,3.5,3.643,3.786,3.929,4.071,4.214,4.357,4.5],
  L=[31.16,28.03,21.39,16.11,10.39,6.04,2.05,1.13,2.46,4.25,5.21,6.21,6.41,5.55,4.31],
@@ -160,9 +204,19 @@ function chart(){
   const vs=x=>{const g=10**(x/20);return((1+g)/(1-g)).toFixed(2)};
   $('fmsg').textContent=tech?`${f.toFixed(2)} GHz: lab S11 ${a.toFixed(1)} dB (VSWR ${vs(a)}), simulated ${b.toFixed(1)} dB (VSWR ${vs(b)})`:`At ${f.toFixed(2)} GHz, ${pc(a)} bounced back in the lab. The simulation said ${pc(b)}.`;
 }
-$('fr').oninput=chart;
-const pick=e=>{const x=e.clientX-$('cs').getBoundingClientRect().left;$('fr').value=Math.min(4.5,Math.max(2.5,2.5+(x-l)/(W-l-r)*2));chart()};
-$('cs').onpointermove=pick;$('cs').onpointerdown=pick;
+let pt,sw=0;
+const stop=()=>{cancelAnimationFrame(sw);sw=0;$('sweep').textContent='Sweep all frequencies'};
+const tuned=()=>{if(sw)stop();chart();clearTimeout(pt);if(Math.abs($('fr').value-3.14)<.011)pt=setTimeout(()=>egg(3,'Pi GHz! Bad for our antenna, good for dessert.'),500)};
+$('fr').oninput=tuned;
+$('sweep').onclick=()=>{
+  if(sw)return stop();
+  clearTimeout(pt);$('sweep').textContent='Stop';$('fmsg').setAttribute('aria-live','off');let t0=0;
+  const f=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/6000);$('fr').value=2.5+2*k;chart();if(k<1)sw=requestAnimationFrame(f);else{stop();$('fr').value=3.5;chart();$('fmsg').setAttribute('aria-live','polite')}};
+  sw=requestAnimationFrame(f);
+};
+$('egg4').onclick=()=>{const b=$('blo');b.hidden=!b.hidden;$('egg4').setAttribute('aria-expanded',!b.hidden);if(!b.hidden)egg(4,'You found the bloopers.')};
+const pick=e=>{const x=e.clientX-$('cs').getBoundingClientRect().left;$('fr').value=Math.min(4.5,Math.max(2.5,2.5+(x-l)/(W-l-r)*2));tuned()};
+$('cs').onpointermove=e=>{if(!sw)pick(e)};$('cs').onpointerdown=pick;
 const ro=new ResizeObserver(()=>{if($('cs').clientWidth!=W)chart()});ro.observe($('cs'));
 const motion=()=>{for(const i of['hs','ds'])run?$(i).unpauseAnimations():$(i).pauseAnimations();$('play').textContent=run?'Pause animations':'Play animations'};
 $('play').onclick=()=>{run=!run;motion()};
@@ -175,6 +229,6 @@ function mode(){
 const go=v=>{tech=v;try{history.replaceState(null,'',v?'#technical':'#simple')}catch(e){}mode()};
 $('m-tech').onclick=()=>go(true);$('m-simple').onclick=()=>go(false);
 addEventListener('hashchange',()=>{tech=location.hash=='#technical';mode()});
-mode();
+bars();mode();
 }
 </script></body></html>
