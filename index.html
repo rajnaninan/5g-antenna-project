@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="simple"><head><meta charset="utf-8">
+<title>Eight antennas, one phone</title>
+<meta name="claude:search" content="An animated explainer of a 2021 student engineering project: a MIMO antenna array for 5G smartphones. Readers switch antennas on, pull the circuit board apart, move two antennas closer and tune a frequency slider to see real test results. A switch at the top changes between a simple light version and a technical dark version with S11, VSWR and dimensions. Copper-orange page with blue radio waves; an interactive science explainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1411);--ink:light-dark(#1d1410,#f7ece4);--mut:light-dark(#65564d,#c3b0a4);--line:light-dark(#e2d8d1,#43342c);--cop:light-dark(#c9611f,#e88a4c);--blue:light-dark(#1f55e0,#86a8ff);--hero:light-dark(#e8894d,#7a3713);--hink:light-dark(#1d1410,#fff3ea);--wave:light-dark(#123fc0,#b5caff);--soft:light-dark(#fbeee5,#2a1e18)}
+:root[data-mode=simple]{color-scheme:light}:root[data-mode=tech]{color-scheme:dark}
+[data-mode=simple] .t,[data-mode=tech] .s{display:none!important}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:8px max(5vw,16px)}nav div{max-width:1120px;margin:auto;display:flex;gap:8px;align-items:center;justify-content:center}
+nav button{flex:0 1 180px}nav button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}nav :focus-visible{outline-color:var(--cop)}
+.spec td:first-child,.spec th:first-child{text-align:left}.spec{margin:0 0 16px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Familjen Grotesk',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto;display:grid;gap:clamp(20px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:center}
+.hero{background:var(--hero);color:var(--hink)}.soft{background:var(--soft)}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(27px,4vw,38px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+p{margin:0 0 14px;max-width:60ch}.note{font-size:14px;color:var(--mut)}.hero .note{color:inherit}
+svg{display:block;width:100%;height:auto;max-height:560px}svg text{font-family:inherit;fill:currentColor}
+.big{font-size:23px;font-weight:700;line-height:1.25}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button{font:inherit;font-weight:700;min-height:44px;min-width:52px;padding:6px 16px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--hink);color:var(--hero);border-color:var(--hink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.hero :focus-visible{outline-color:var(--hink)}
+label{display:block;font-weight:700}input[type=range]{width:100%;height:44px;accent-color:var(--blue);margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;list-style:none;padding:0;margin:24px 0 0}
+.steps li{border-top:3px solid var(--cop);padding-top:12px}.steps b{display:block;font-size:21px}
+.wide{max-width:1120px;margin:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:700}
+.key{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}.key i{display:inline-block;width:22px;height:0;border-top:3px solid var(--blue);vertical-align:middle;margin-right:7px}.key .sim{border-top:3px dashed var(--cop)}
+footer{background:var(--hero);color:var(--hink)}footer p{margin:0}
+</style></head><body>
+<nav aria-label="Explanation level"><div><button id="m-simple" aria-pressed="true">Simple</button><button id="m-tech" aria-pressed="false">Technical</button></div></nav>
+<header class="band hero"><div class="in">
+<div><h1>We put eight antennas on one phone-sized board</h1>
+<p class="s">This was our final year project in 2021: a MIMO antenna array for 5G smartphones. MIMO means using many antennas at the same time.</p>
+<p class="t">Our 2021 final year project: an eight-element MIMO array for the 3.5 GHz band, printed on FR-4, simulated in CST Microwave Studio and measured with a vector network analyser.</p>
+<p class="t">With spatial multiplexing, the number of parallel streams is limited by the smaller antenna count: at most min(N<sub>t</sub>, N<sub>r</sub>). Correlation between antennas lowers the usable number.</p>
+<p class="s"><b>Think of a road.</b> One antenna is a single lane. More antennas can open more lanes, so more data can travel at once.</p>
+<p id="hl" style="margin-bottom:6px"><b>Switch antennas on</b></p>
+<div class="row" id="cnt" role="group" aria-labelledby="hl"></div>
+<p class="big" id="lanes" aria-live="polite"></p>
+<p class="note t">Upper limit, assuming the base station has at least as many antennas and the channel has full rank.</p><p class="note s">This is the best case. Real speed also depends on the network, the phone and the place.</p>
+<button id="play">Pause animations</button></div>
+<svg id="hs" viewBox="0 0 440 460" role="img" aria-label="A 5G tower sending data to a phone board with eight antennas"></svg>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+<svg id="bs" viewBox="0 0 440 400" role="img" aria-label="The board separated into three layers: copper antennas, FR-4 board and copper ground"></svg>
+<div><h2 class="s">The board is a very thin sandwich</h2><h2 class="t">Stack-up and dimensions</h2>
+<table class="spec t"><tbody><tr><td>Ground plane</td><td>150 × 80 mm</td></tr><tr><td>Copper thickness, both sides</td><td>0.035 mm</td></tr><tr><td>FR-4 thickness</td><td>0.8 mm</td></tr><tr><td>FR-4 dielectric constant</td><td>4.4 at 1 GHz</td></tr><tr><td>Patch L<sub>b</sub></td><td>15 mm</td></tr><tr><td>Patch L<sub>l</sub>, antennas 1 and 5</td><td>9.5 mm</td></tr><tr><td>Patch L<sub>l</sub>, other antennas</td><td>12.5 mm</td></tr></tbody></table>
+<p class="s">Copper on both sides, with FR-4 in the middle. FR-4 is the same low-cost material used in most circuit boards.</p>
+<p class="s">The whole board is 150 × 80 mm, about the size of a phone. Each antenna is a small T shape.</p>
+<label for="gap">Pull the layers apart</label><input type="range" id="gap" min="0" max="100" value="70">
+<p class="note">Simplified drawing. Antenna shapes and positions are not to scale.</p></div>
+</div></section>
+
+<section class="band soft"><div class="in">
+<div><h2 class="s">The hard part is keeping them from disturbing each other</h2><h2 class="t">Mutual coupling is the main constraint</h2>
+<p class="t">At 3.5 GHz the free-space wavelength λ is about 86 mm. The 150 mm edge is only about 3.5 half-wavelengths long, so eight elements cannot all be widely spaced.</p>
+<p class="t">Close spacing raises the coupling between ports (S<sub>21</sub>) and the correlation between antennas. That wastes power and reduces MIMO capacity. Placement and orientation are the main tools against it.</p>
+<p class="s">Imagine two people talking in a small room. The closer they stand, the more one voice drowns the other.</p>
+<p class="s">Antennas do the same. A phone has very little space, so where you place each one matters a lot.</p>
+<label for="dist">Move the second antenna</label><input type="range" id="dist" min="0" max="100" value="25">
+<p class="big" id="dmsg" aria-live="polite"></p>
+<p class="note">This shows the idea only. It is not our measured data.<span class="t"> Isolation values are not included on this page.</span></p></div>
+<svg id="ds" viewBox="0 0 440 300" role="img" aria-label="Waves from one antenna reaching a second antenna"></svg>
+</div></section>
+
+<section class="band"><div class="in">
+<div><h2 class="s">It works best at 3.5 GHz, the 5G band we aimed for</h2><h2 class="t">S11 dips below -20 dB at 3.5 GHz</h2>
+<p class="t">S11 is the reflected signal at the antenna port. Below -10 dB, less than 10% of the power is reflected, which is the usual limit for a good match.</p>
+<p class="t">Our final review reported a bandwidth of 243.93 MHz measured and 246.93 MHz simulated.</p>
+<p class="s">An antenna is like a guitar string: it responds best to one note. Away from that note, most of the signal bounces back.</p>
+<label for="fr">Tune the frequency</label><input type="range" id="fr" min="2.5" max="4.5" step="0.01" value="3.5">
+<p class="big" id="fmsg" aria-live="polite"></p>
+<div class="key"><span><i></i>Lab test</span><span><i class="sim"></i>Computer simulation</span></div></div>
+<svg id="cs" style="height:340px;touch-action:pan-y" role="img" aria-label="Signal bounced back against frequency. Both lines fall close to zero at 3.5 GHz."></svg>
+</div><div class="wide"><p class="note" style="margin-top:14px;max-width:none">Antenna 3 of 8, from our April 2021 final review. <span class="s">Bounce-back</span><span class="t">S11 magnitude</span> is calculated from VSWR at 15 frequencies, joined with straight lines<span class="t">, so the true dip may be deeper or slightly shifted. S11 = 20 log₁₀((VSWR − 1) / (VSWR + 1))</span>.</p>
+<details><summary>See the numbers</summary><table><thead><tr><th>GHz</th><th>Lab VSWR</th><th>Simulated VSWR</th></tr></thead><tbody id="tb"></tbody></table></details></div></section>
+
+<section class="band soft"><div class="wide"><h2>How we did it</h2>
+<ol class="steps">
+<li><b>Learn</b><span class="s">We studied earlier phone antennas and learned the simulation software, CST.</span><span class="t">Reviewed 4G and 5G handset arrays, including a 2019 IEEE eight-antenna 3.5 GHz design, and learned CST Microwave Studio.</span></li>
+<li><b>Design</b><span class="s">We drew eight T-shaped antennas and tested them on the computer first.</span><span class="t">Modelled T-shaped elements, then adjusted L<sub>b</sub> from 7.5 to 15 mm and L<sub>l</sub> from 13.5 to 12.5 mm against the existing design.</span></li>
+<li><b>Build</b><span class="s">The design was made into a real board on FR-4.</span><span class="t">Fabricated on 0.8 mm FR-4 with 50 ohm SMA connectors.</span></li>
+<li><b>Test</b><span class="s">We measured it in our college lab with a network analyser, then compared it with the simulation.</span><span class="t">Measured return loss and VSWR on a VNA and compared them with the CST results.</span></li></ol>
+<h2 style="margin-top:44px">What we did not get to</h2>
+<p class="t">Cross-checking the design in Ansys HFSS, testing inside a handset, and SAR analysis were left as future work. FR-4 is cheap but lossy at these frequencies, so a lower-loss substrate would be worth testing.</p>
+<p class="s">We did not put it inside a real phone, and we did not study how much energy the user's body absorbs. Both would be needed before a real product.</p></div></section>
+</main>
+<footer class="band"><div class="wide"><p class="big">Three students, one board, eight antennas.</p><p>Final year project, Electronics and Communication Engineering, 2021</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let run=!still, tech=location.hash=='#technical';
+// T antenna: stem from the board edge, bar inside. d = 1 faces right, -1 faces left
+const T=(x,y,d,on=1,c='var(--ink)')=>`<path d="M${x} ${y}h${26*d}M${x+26*d} ${y-15}v30" stroke="${c}" stroke-width="7" fill="none" opacity="${on?1:.25}"/>`;
+const order=[2,7,0,5,3,6,1,4]; let n=4;
+const pos=i=>({x:i<4?238:402,y:112+(i%4)*84,d:i<4?1:-1});
+function hero(){
+  const on=new Set(order.slice(0,n));
+  let s=`<path d="M62 420 88 150l26 270M69 350h38M74 290h28M80 230h17M69 350l33-60M107 350l-33-60" stroke="var(--hink)" stroke-width="5" fill="none"/><circle cx="88" cy="142" r="9" fill="var(--hink)"/><path d="M20 422h400" stroke="var(--hink)" stroke-width="3"/><text x="88" y="446" text-anchor="middle" font-size="16">5G tower</text>
+  <rect x="222" y="46" width="196" height="376" rx="22" fill="var(--hink)"/><rect x="230" y="54" width="180" height="360" rx="15" fill="#256b52"/><text x="320" y="446" text-anchor="middle" font-size="16">Phone-sized board</text>`;
+  for(const r of[24,42,60])s+=`<path d="M${88+r*.7} ${142-r*.7}a${r} ${r} 0 0 1 0 ${r*1.4}M${88-r*.7} ${142-r*.7}a${r} ${r} 0 0 0 0 ${r*1.4}" fill="none" stroke="var(--wave)" stroke-width="4"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" begin="${r/60-1.8}s" repeatCount="indefinite"/></path>`;
+  for(let i=0;i<8;i++){const p=pos(i);s+=T(p.x,p.y,p.d,on.has(i),'#ffc79c');
+    if(on.has(i)){const ex=p.x+26*p.d,d=`M97 142C170 ${60+i*22} 190 ${p.y} ${ex} ${p.y}`;
+      s+=`<path d="${d}" fill="none" stroke="var(--wave)" stroke-width="2" opacity=".45"/>`;
+      for(let k=0;k<3;k++)s+=`<circle r="6" fill="#fff" stroke="#123fc0" stroke-width="3"><animateMotion dur="2.4s" begin="${-(k*.8+i*.13).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`}}
+  $('hs').innerHTML=s;
+  $('lanes').textContent=tech?`${n} receive antenna${n>1?'s':''}: up to ${n} spatial stream${n>1?'s':''}`:n==1?'1 antenna: one lane of data':`${n} antennas: up to ${n} lanes of data at once`;
+  $('cnt').innerHTML=[1,2,4,8].map(v=>`<button id="c${v}" data-n="${v}" aria-pressed="${v==n}" aria-label="${v} antenna${v>1?'s':''}">${v}</button>`).join('');
+}
+$('cnt').onclick=e=>{const b=e.target.closest('button');if(b){n=+b.dataset.n;hero();$('c'+n).focus()}};
+// board layers
+function board(){
+  const g=$('gap').value*1.05, cx=165, top=(y)=>`M${cx} ${y-62}l130 62-130 62-130-62z`;
+  const slab=(y,h,a,b,c)=>`<path d="M${cx-130} ${y}v${h}l130 62 130-62v-${h}l-130 62z" fill="${b}"/><path d="${top(y)}" fill="${a}"/>${c||''}`;
+  let ts='';for(let i=0;i<4;i++)for(const s of[0,1]){const u=.14+i*.24,v=s?.97:.03,w=s?.8:.2,P=(u,v)=>`${(cx-130+130*u+130*v).toFixed(1)} ${(62*v-62*u).toFixed(1)}`;ts+=`<path d="M${P(u,v)}L${P(u,w)}M${P(u-.07,w)}L${P(u+.07,w)}" stroke="#c9611f" stroke-width="6" fill="none"/>`}
+  const y0=200-g,y1=200,y2=214+g;
+  const lab=(y,a,b)=>`<text x="306" y="${y-3}" font-size="17" font-weight="700">${a}</text><text x="306" y="${y+17}" font-size="15">${b}</text>`;
+  $('bs').innerHTML=slab(y2,4,'#dd8145','#a24a14')+slab(y1,14,'#d9c98f','#a8965a')+`<g transform="translate(0 ${y0})">${ts}</g>`+(g>40?lab(y0,'Antennas','0.035 mm copper')+lab(y1,'FR-4 board','0.8 mm')+lab(y2,'Ground','0.035 mm copper'):lab(y1,'All together','under 1 mm thick'));
+}
+$('gap').oninput=board;
+// isolation
+function iso(){
+  const k=$('dist').value/100,x=150+k*225,a=(1-k)*.9+.08;let s='';
+  for(let i=0;i<4;i++)s+=`<circle cx="70" cy="140" r="10" fill="none" stroke="var(--blue)" stroke-width="4" opacity="${still?.3:0}"><animate attributeName="r" from="10" to="340" dur="4s" begin="${-i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".95;.4;.12;0" dur="4s" begin="${-i}s" repeatCount="indefinite"/></circle>`;
+  const t=(x,c,l)=>`<path d="M${x} 190v-70M${x-32} 120h64" stroke="${c}" stroke-width="13" fill="none"/><text x="${x}" y="222" text-anchor="middle" font-size="17" font-weight="700">${l}</text>`;
+  s+=t(70,'var(--ink)','Antenna 1')+`<circle cx="${x}" cy="145" r="58" fill="var(--cop)" opacity="${a*.6}"/>`+t(x,'var(--ink)','Antenna 2');
+  $('ds').innerHTML=s;
+  const mm=12+k*74;$('dmsg').textContent=tech?`Spacing ${mm.toFixed(0)} mm = ${(mm/85.7).toFixed(2)} λ at 3.5 GHz`:k<.34?'Too close: a lot of disturbance':k<.7?'Better: less disturbance':'Far apart: each one works more freely';
+}
+$('dist').oninput=iso;
+// tuning chart
+const F=[2.5,2.643,2.786,2.929,3.071,3.214,3.357,3.5,3.643,3.786,3.929,4.071,4.214,4.357,4.5],
+ L=[31.16,28.03,21.39,16.11,10.39,6.04,2.05,1.13,2.46,4.25,5.21,6.21,6.41,5.55,4.31],
+ S=[33.32,27.33,22.51,16.61,10.01,6.45,2.90,1.16,2.14,4.33,5.67,6.32,6.34,5.50,4.77],
+ R=v=>((v-1)/(v+1))**2*100, lr=L.map(R), sr=S.map(R),
+ at=(a,f)=>{let i=0;while(i<F.length-2&&f>F[i+1])i++;return a[i]+(a[i+1]-a[i])*(f-F[i])/(F[i+1]-F[i])};
+const db=v=>20*Math.log10((v-1)/(v+1)), ld=L.map(db), sd=S.map(db);
+const pc=v=>v<1?'under 1%':Math.round(v)+'%';
+$('tb').innerHTML=F.map((f,i)=>`<tr><td>${f.toFixed(2)}</td><td>${L[i].toFixed(2)}</td><td>${S[i].toFixed(2)}</td></tr>`).join('');
+let W=400;const H=340,l=48,r=14,X=f=>l+(f-2.5)/2*(W-l-r),Y=v=>44+(tech?-v/30:(100-v)/100)*(H-92);
+function chart(){
+  const el=$('cs');W=el.clientWidth||400;el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const f=+$('fr').value,A=tech?ld:lr,B=tech?sd:sr,a=at(A,f),b=at(B,f),ln=(d,c,x='')=>`<path d="M${d.map((v,i)=>X(F[i]).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" ${x}/>`;
+  let s=`<text x="0" y="16" font-size="15">${tech?'S11, dB':'Signal bounced back'}</text>`;
+  for(const v of tech?[0,-10,-20,-30]:[0,50,100])s+=`<path d="M${l} ${Y(v)}H${W-r}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end" font-size="14">${v}${tech?'':'%'}</text>`;
+  if(tech)s+=`<path d="M${l} ${Y(-10)}H${W-r}" stroke="var(--ink)" stroke-dasharray="2 4"/><text x="${l+6}" y="${Y(-10)-7}" font-size="14">-10 dB limit</text>`;
+  for(const v of[2.5,3,3.5,4,4.5])s+=`<text x="${X(v)}" y="${H-24}" text-anchor="${v==4.5?'end':'middle'}" font-size="14">${v}</text>`;
+  s+=`<text x="${(l+W-r)/2}" y="${H-4}" text-anchor="middle" font-size="14">Frequency, GHz</text><path d="M${X(f)} 34V${H-48}" stroke="var(--ink)" stroke-width="1.5"/>`+ln(B,'var(--cop)','stroke-dasharray="7 5"')+ln(A,'var(--blue)');
+  for(const[v,c]of[[b,'var(--cop)'],[a,'var(--blue)']])s+=`<circle cx="${X(f)}" cy="${Y(v)}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+  el.innerHTML=s;
+  const vs=x=>{const g=10**(x/20);return((1+g)/(1-g)).toFixed(2)};
+  $('fmsg').textContent=tech?`${f.toFixed(2)} GHz: lab S11 ${a.toFixed(1)} dB (VSWR ${vs(a)}), simulated ${b.toFixed(1)} dB (VSWR ${vs(b)})`:`At ${f.toFixed(2)} GHz, ${pc(a)} bounced back in the lab. The simulation said ${pc(b)}.`;
+}
+$('fr').oninput=chart;
+const pick=e=>{const x=e.clientX-$('cs').getBoundingClientRect().left;$('fr').value=Math.min(4.5,Math.max(2.5,2.5+(x-l)/(W-l-r)*2));chart()};
+$('cs').onpointermove=pick;$('cs').onpointerdown=pick;
+const ro=new ResizeObserver(()=>{if($('cs').clientWidth!=W)chart()});ro.observe($('cs'));
+const motion=()=>{for(const i of['hs','ds'])run?$(i).unpauseAnimations():$(i).pauseAnimations();$('play').textContent=run?'Pause animations':'Play animations'};
+$('play').onclick=()=>{run=!run;motion()};
+function mode(){
+  document.documentElement.dataset.mode=tech?'tech':'simple';
+  $('m-tech').setAttribute('aria-pressed',tech);$('m-simple').setAttribute('aria-pressed',!tech);
+  $('cs').setAttribute('aria-label',tech?'S11 in dB against frequency. Both lines dip below -20 dB at 3.5 GHz.':'Signal bounced back against frequency. Both lines fall close to zero at 3.5 GHz.');
+  hero();board();iso();chart();motion();
+}
+const go=v=>{tech=v;try{history.replaceState(null,'',v?'#technical':'#simple')}catch(e){}mode()};
+$('m-tech').onclick=()=>go(true);$('m-simple').onclick=()=>go(false);
+addEventListener('hashchange',()=>{tech=location.hash=='#technical';mode()});
+mode();
+}
+</script></body></html>
