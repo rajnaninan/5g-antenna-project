@@ -3,6 +3,7 @@
 <title>Eight antennas, one phone</title>
 <meta name="claude:search" content="An animated explainer of a 2021 student engineering project: a MIMO antenna array for 5G smartphones. Readers switch antennas on, pull the circuit board apart, move two antennas closer and tune a frequency slider to see real test results. A switch at the top changes between a simple light version and a technical dark version with S11, VSWR and dimensions. Five hidden jokes fill a signal bar at the top. Copper-orange page with blue radio waves; an interactive science explainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://rajnaninan.github.io/5g-antenna-project/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1411);--ink:light-dark(#1d1410,#f7ece4);--mut:light-dark(#65564d,#c3b0a4);--line:light-dark(#e2d8d1,#43342c);--cop:light-dark(#c9611f,#e88a4c);--blue:light-dark(#1f55e0,#86a8ff);--hero:light-dark(#e8894d,#7a3713);--hink:light-dark(#1d1410,#fff3ea);--wave:light-dark(#123fc0,#b5caff);--soft:light-dark(#fbeee5,#2a1e18)}
@@ -103,7 +104,7 @@ footer{background:var(--hero);color:var(--hink)}footer p{margin:0}
 <p class="s">We did not put it inside a real phone, and we did not study how much energy the user's body absorbs. Both would be needed before a real product.</p></div></section>
 </main>
 <div id="toast" role="status"></div>
-<footer class="band"><div class="wide"><button id="egg4" aria-expanded="false" aria-controls="blo">Three students, one board, eight antennas.</button><div id="blo" hidden><b>Bloopers from our slides</b><br>We spelled “directivity” as “directvitry”. In the final review.<br>Our conclusion said the antenna “will be designed”. It was already on the table.</div><p>Final year project, Electronics and Communication Engineering, 2021</p></div></footer>
+<footer class="band"><div class="wide"><button id="egg4" aria-expanded="false" aria-controls="blo">Three students, one board, eight antennas.</button><div id="blo" hidden><b>Bloopers from our slides</b><br>We spelled “directivity” as “directvitry”. In the final review.<br>Our conclusion said the antenna “will be designed”. It was already on the table.</div><p>Final year project, Electronics and Communication Engineering, 2021</p><p class="note" style="margin-top:14px;color:inherit">Visits are counted with GoatCounter, without cookies.</p></div></footer>
 
 <script>
 {
@@ -118,9 +119,11 @@ function bars(){
   $('sig').innerHTML='<svg viewBox="0 0 44 26" aria-hidden="true">'+[0,1,2,3,4].map(i=>`<rect x="${i*9}" y="${20-i*5}" width="7" height="${6+i*5}" rx="1.5" fill="currentColor" opacity="${i<got.length?1:.28}"/>`).join('')+'</svg>';
   $('sig').setAttribute('aria-label',`Secrets found: ${got.length} of 5. Get a hint`);
 }
+// anonymous event counts; the page works the same if the counter is blocked
+const sent={},track=n=>{if(sent[n])return;const g=window.goatcounter;if(g&&g.count){sent[n]=1;g.count({path:n,title:n,event:true})}};
 function egg(i,m){
   const fresh=!got.includes(i);
-  if(fresh){got.push(i);bars();try{localStorage.setItem('eggs',JSON.stringify(got))}catch(e){}}
+  if(fresh){track('secret-'+['tower','sandwich','personal-space','pi','bloopers'][i]);if(got.length==4)track('all-5-secrets');got.push(i);bars();try{localStorage.setItem('eggs',JSON.stringify(got))}catch(e){}}
   if(fresh&&got.length==5){say(m+' Full signal! You found all 5 secrets.');confetti()}
   else say(fresh?`${m} Secret ${got.length} of 5.`:m);
 }
@@ -227,9 +230,11 @@ function mode(){
   $('cs').setAttribute('aria-label',tech?'S11 in dB against frequency. Both lines dip below -20 dB at 3.5 GHz.':'Signal bounced back against frequency. Both lines fall close to zero at 3.5 GHz.');
   hero();board();iso();chart();motion();
 }
+if(tech)addEventListener('load',()=>setTimeout(()=>track('technical-mode'),1500));
 const go=v=>{tech=v;try{history.replaceState(null,'',v?'#technical':'#simple')}catch(e){}mode()};
-$('m-tech').onclick=()=>go(true);$('m-simple').onclick=()=>go(false);
+$('m-tech').onclick=()=>{go(true);track('technical-mode')};$('m-simple').onclick=()=>go(false);
 addEventListener('hashchange',()=>{tech=location.hash=='#technical';mode()});
 bars();mode();
 }
-</script></body></html>
+</script>
+<script data-goatcounter="https://rajnaninan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
